@@ -56,6 +56,27 @@ body.dark-mode .l-header {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
+body.dark-mode .footer {
+  background-color: #1a1a2e;
+  border-top: 1px solid #2a2a3e;
+}
+
+body.dark-mode .footer__title {
+  color: #e0e0e0;
+}
+
+body.dark-mode .footer__icon {
+  color: #e0e0e0;
+}
+
+body.dark-mode .footer__icon:hover {
+  color: #667eea;
+}
+
+body.dark-mode .footer__copy {
+  color: #b0b0b0;
+}
+
 @media screen and (min-width: 968px) {
   :root {
     --big-font-size: 3.5rem;
