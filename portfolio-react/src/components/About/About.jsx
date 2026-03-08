@@ -84,7 +84,7 @@ const About = () => {
     useGSAP(() => {
         // Scroll reveal for cards
         if (cardsRef.current) {
-            const cards = cardsRef.current.querySelectorAll('.about-text-card, .education-card, .stat-card');
+            const cards = cardsRef.current.querySelectorAll('.about-text-card, .education-card, .stat-card, .skill-bubbles-container');
             scrollReveal(cards, {
                 stagger: 0.2,
                 y: 80,
@@ -280,10 +280,10 @@ const About = () => {
                             </div>
                         </motion.div>
 
-                        <div className="about-secondary-grid">
+                        {/* <div className="about-secondary-grid">
                             <SkillBubbles />
-                            {/* Stats moved here or kept elsewhere */}
-                        </div>
+                            
+                        </div> */}
                     </div>
                 </motion.div>
             </div>

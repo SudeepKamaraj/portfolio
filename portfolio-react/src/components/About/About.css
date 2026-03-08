@@ -2,6 +2,7 @@
     position: relative;
     overflow: hidden;
     background: var(--bg-dark);
+    padding-bottom: 0 !important; /* Remove bottom padding to pull next section up */
 }
 
 .about-container-no-image {
@@ -13,7 +14,7 @@
 .about-content-full {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    gap: 1.5rem; /* Halved from 3rem */
 }
 
 .about-main-grid {
@@ -93,7 +94,7 @@
 
 .bubbles-area {
     flex-grow: 1;
-    min-height: 350px;
+    min-height: 200px; /* Further reduced for mobile efficiency */
     position: relative;
     overflow: hidden;
 }
@@ -111,6 +112,12 @@
 
     .about-text-card {
         padding: 1.5rem;
+    }
+
+    /* Restore and optimize Skill Pop game for mobile */
+    .about-secondary-grid {
+        display: block; /* Restore visibility */
+        margin-top: 0.5rem; /* Minimal gap */
     }
 }
 
@@ -141,19 +148,19 @@
 
 /* Education Path Horizontal */
 .education-path-section {
-    padding: 6rem 2rem;
+    padding: 1.5rem 1rem; /* Reduced padding from 2.5rem */
     background: var(--bg-card);
     border-radius: var(--radius-lg);
     border: 1px solid rgba(148, 163, 184, 0.1);
-    margin: 4rem 0;
+    margin: 0.5rem 0; /* Tightest possible margin */
     position: relative;
     width: 100%;
 }
 
 .path-title {
     text-align: center;
-    font-size: 2rem;
-    margin-bottom: 6rem;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem; /* Further reduced margin to remove gap */
     color: var(--text-primary);
     display: flex;
     align-items: center;
@@ -167,7 +174,7 @@
     position: relative;
     height: 350px;
     max-width: 900px;
-    margin: 4rem auto;
+    margin: 0 auto; /* Zero margin between title and roadmap */
     padding: 0;
     --road-bg: rgba(248, 250, 252, 0.05);
     --road-line: rgba(248, 250, 252, 0.3);

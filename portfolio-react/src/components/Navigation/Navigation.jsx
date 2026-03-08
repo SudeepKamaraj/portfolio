@@ -82,7 +82,7 @@ const Navigation = ({ toggleTheme, isDarkMode }) => {
                     }}
                     transition={{ duration: 0.4 }}
                 >
-                    <span className="logo-text">SUDEEP K</span>
+                    <img src="/images.png" alt="Logo" className="nav-logo-img" />
                 </motion.a>
 
                 {/* Desktop Menu */}
