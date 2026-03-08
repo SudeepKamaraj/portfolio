@@ -1,0 +1,326 @@
+.about {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-dark);
+}
+
+.about-container-no-image {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.about-content-full {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.about-main-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column for better flow on main text */
+    gap: 3rem;
+    align-items: start;
+}
+
+.about-text-card {
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    background: var(--bg-card);
+    text-align: center; /* Center the introduction text */
+}
+
+.about-text-card h3 {
+    justify-content: center; /* Center the heading icon/text */
+}
+
+.about-text-card p {
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    font-size: 1.2rem;
+}
+
+/* Stats Row */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.stat-card {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(148, 163, 184, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Education and Game Split */
+.about-secondary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.education-card {
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    background: var(--bg-card);
+}
+
+.skill-bubbles-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid rgba(148, 163, 184, 0.05);
+}
+
+.bubbles-area {
+    flex-grow: 1;
+    min-height: 350px;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .about-secondary-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        gap: 1rem;
+    }
+}
+
+.stat-card:hover {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: var(--text-primary);
+    transform: scale(1.05) translateY(-5px);
+}
+
+.stat-card i {
+    font-size: 2rem;
+    color: var(--text-secondary);
+}
+
+.stat-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Education Path Horizontal */
+.education-path-section {
+    padding: 6rem 2rem;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    margin: 4rem 0;
+    position: relative;
+    width: 100%;
+}
+
+.path-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 6rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: color var(--transition-base);
+}
+
+.path-container {
+    position: relative;
+    height: 350px;
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 0;
+    --road-bg: rgba(248, 250, 252, 0.05);
+    --road-line: rgba(248, 250, 252, 0.3);
+}
+
+.light-theme .path-container {
+    --road-bg: rgba(15, 23, 42, 0.05);
+    --road-line: rgba(15, 23, 42, 0.2);
+}
+
+.roadmap-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.road-bg-path {
+    stroke: var(--road-bg);
+}
+
+.road-line-path {
+    stroke: var(--road-line);
+}
+
+@keyframes roadMove {
+    from { stroke-dashoffset: 25; }
+    to { stroke-dashoffset: 0; }
+}
+
+.road-line-simple {
+    animation: roadMove 0.8s linear infinite;
+}
+
+.path-item-simple {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, -50%);
+}
+
+.node-simple {
+    width: 45px;
+    height: 45px;
+    background: var(--bg-dark);
+    border: 3px solid var(--text-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s var(--transition-base);
+    cursor: pointer;
+    z-index: 5;
+}
+
+.light-theme .node-simple {
+    background: #fff;
+    border-color: var(--primary-color);
+}
+
+.path-item-simple:hover .node-simple {
+    transform: scale(1.2);
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.card-simple {
+    position: absolute;
+    width: 220px;
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: var(--radius-md);
+    text-align: center;
+    top: 60px;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.path-item-simple:nth-child(even) .card-simple {
+    top: auto;
+    bottom: 60px;
+}
+
+.path-item-simple:hover .card-simple {
+    opacity: 1;
+    transform: translateY(-5px);
+    border-color: var(--text-primary);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card-simple h4 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-primary);
+}
+
+.school-simple {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+}
+
+.date-simple {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    background: rgba(248, 250, 252, 0.05);
+    padding: 0.1rem 0.6rem;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .path-container {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        padding-left: 3rem;
+        border-left: 2px dashed rgba(248, 250, 252, 0.2);
+        margin: 2rem 1rem;
+    }
+
+    .roadmap-svg {
+        display: none;
+    }
+
+    .path-item-simple {
+        position: relative;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none;
+        flex-direction: row;
+        gap: 1.5rem;
+        width: 100%;
+    }
+
+    .node-simple {
+        flex-shrink: 0;
+        margin-left: -3.8rem;
+    }
+
+    .card-simple {
+        position: relative;
+        top: 0 !important;
+        bottom: 0 !important;
+        width: 100%;
+        text-align: left;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .about-main-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

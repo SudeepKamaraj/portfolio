@@ -1,0 +1,308 @@
+/* Minimalist Hero Section */
+.hero-modern {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-dark);
+    padding: 2rem;
+}
+
+/* Grid Layout */
+.hero-grid {
+    max-width: 1400px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+    z-index: 1;
+    position: relative;
+}
+
+/* Left Content */
+.hero-content-modern {
+    z-index: 2;
+}
+
+.greeting-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.4rem;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 2.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #10B981; /* Keep availability green but subtle */
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.hero-title-modern {
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -2px;
+}
+
+.hero-title-modern .char {
+    display: inline-block;
+    color: var(--text-primary);
+    text-shadow: 2px 2px 0px rgba(148, 163, 184, 0.2);
+}
+
+.subtitle-container {
+    margin-bottom: 2rem;
+}
+
+.hero-subtitle-modern {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.typewriter {
+    color: var(--text-primary);
+}
+
+.cursor-blink {
+    color: var(--text-primary);
+}
+
+.hero-description-modern {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 550px;
+}
+
+/* Hero Stats Integration */
+.hero-stats-modern {
+    display: flex;
+    gap: 3.5rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    width: fit-content;
+}
+
+.stat-modern {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* CTA Buttons */
+.hero-cta {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.1rem 2.2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary-modern {
+    background: var(--text-primary);
+    color: var(--bg-dark);
+}
+
+.btn-primary-modern:hover {
+    background: #e2e8f0;
+    transform: translateY(-5px);
+}
+
+.btn-secondary-modern {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid rgba(148, 163, 184, 0.3);
+}
+
+.btn-secondary-modern:hover {
+    background: rgba(148, 163, 184, 0.05);
+    border-color: var(--text-primary);
+    transform: translateY(-5px);
+}
+
+/* Right Image Section */
+.hero-image-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container-modern {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+}
+
+.image-wrapper-modern {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    z-index: 2;
+    border: 6px solid var(--text-primary);
+    background: var(--bg-card);
+    transition: all 0.4s var(--cartoon-ease);
+    box-shadow: 15px 15px 0px rgba(248, 250, 252, 0.1);
+}
+
+.image-wrapper-modern:hover {
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: 20px 20px 0px rgba(248, 250, 252, 0.15);
+    border-color: #cbd5e1;
+}
+
+.profile-image-modern {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.4s ease;
+}
+
+.image-wrapper-modern:hover .profile-image-modern {
+    transform: scale(1.05);
+}
+
+.image-glow-modern {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: radial-gradient(circle, rgba(248, 250, 252, 0.1) 0%, transparent 70%);
+    z-index: 1;
+}
+
+.image-border-modern {
+    display: none;
+}
+
+/* Simple Floating Animation */
+.animate-simple-float {
+    animation: simple-float 4s ease-in-out infinite;
+}
+
+@keyframes simple-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Custom Cartoon Pop for Photo */
+.photo-pop {
+    animation: photo-pop-bounce 1s var(--cartoon-ease) forwards;
+}
+
+@keyframes photo-pop-bounce {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    50% { transform: scale(1.1) rotate(5deg); }
+    70% { transform: scale(0.95) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes border-spin {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 200%; }
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 5rem;
+    }
+
+    .hero-content-modern {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-description-modern {
+        max-width: 100%;
+    }
+
+    .hero-stats-modern {
+        justify-content: center;
+    }
+
+    .image-container-modern {
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title-modern {
+        font-size: 3rem;
+    }
+
+    .hero-stats-modern {
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-modern {
+        width: 100%;
+        justify-content: center;
+    }
+}
