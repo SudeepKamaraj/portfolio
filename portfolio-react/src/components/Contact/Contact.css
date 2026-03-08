@@ -158,3 +158,27 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 600px) {
+    .contact-form {
+        padding: 1.5rem;
+    }
+
+    .contact-info h3,
+    .contact-form h3 {
+        font-size: 1.5rem;
+    }
+
+    .info-card {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .info-card i {
+        font-size: 2rem;
+    }
+
+    .info-value {
+        font-size: 1rem;
+    }
+}

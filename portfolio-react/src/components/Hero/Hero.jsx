@@ -86,16 +86,46 @@ const Hero = () => {
             return () => clearInterval(typeInterval);
         }
 
-        // Scroll parallax
-        if (heroRef.current) {
-            gsap.to(heroRef.current, {
-                opacity: 0.3,
-                scrollTrigger: {
-                    trigger: heroRef.current,
-                    start: 'top top',
-                    end: 'bottom top',
-                    scrub: 1,
-                },
+        // Scroll-based animations with matchMedia for responsiveness
+        if (heroRef.current && titleRef.current) {
+            const mm = gsap.matchMedia();
+
+            mm.add({
+                desktop: "(min-width: 1101px)",
+                mobile: "(max-width: 1100px)"
+            }, (context) => {
+                const { desktop } = context.conditions;
+                
+                // Main hero title merge effect
+                gsap.to(titleRef.current, {
+                    x: desktop ? '-5vw' : '-25vw', 
+                    y: desktop ? '-20vh' : '-45vh',
+                    scale: 0.1,
+                    opacity: 0,
+                    filter: 'blur(10px)',
+                    scrollTrigger: {
+                        trigger: heroRef.current,
+                        start: 'top top',
+                        end: '40% top',
+                        scrub: 1,
+                    },
+                });
+
+                // Content parallax
+                const otherHeroContent = heroRef.current.querySelectorAll('.hero-subtitle-modern, .hero-description-modern, .hero-stats-modern, .hero-cta, .hero-image-section');
+                gsap.to(otherHeroContent, {
+                    opacity: 0,
+                    y: -50,
+                    stagger: 0.05,
+                    scrollTrigger: {
+                        trigger: heroRef.current,
+                        start: 'top top',
+                        end: '50% top',
+                        scrub: 1,
+                    },
+                });
+
+                return () => mm.revert();
             });
         }
     }, []);

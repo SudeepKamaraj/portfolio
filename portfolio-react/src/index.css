@@ -257,6 +257,10 @@ body {
   .section-title {
     font-size: clamp(2rem, 8vw, 3rem);
   }
+
+  .container {
+    padding: 0 1rem;
+  }
 }
 
 /* Loading Animation */
