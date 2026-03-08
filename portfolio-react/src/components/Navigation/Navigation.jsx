@@ -9,7 +9,8 @@ const Navigation = ({ toggleTheme, isDarkMode }) => {
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
+            // Threshold for showing the name in navbar (increased for smoother hand-off)
+            setScrolled(window.scrollY > 200); 
 
             // Update active section based on scroll position
             const sections = ['home', 'about', 'skills', 'work', 'contact'];
@@ -73,8 +74,15 @@ const Navigation = ({ toggleTheme, isDarkMode }) => {
                     className="nav-logo"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ 
+                        opacity: scrolled ? 1 : 0, 
+                        x: scrolled ? 0 : -20,
+                        pointerEvents: scrolled ? 'auto' : 'none'
+                    }}
+                    transition={{ duration: 0.4 }}
                 >
-                    <span className="logo-text">SUDEEP K</span>
+                    <img src="/images.png" alt="Logo" className="nav-logo-img" />
                 </motion.a>
 
                 {/* Desktop Menu */}
@@ -169,6 +177,16 @@ const Navigation = ({ toggleTheme, isDarkMode }) => {
                                         </a>
                                     </motion.li>
                                 ))}
+                                {/* Mobile Theme Toggle */}
+                                <motion.li variants={itemVariants} className="mobile-theme-toggle-li">
+                                    <button
+                                        className="mobile-theme-toggle"
+                                        onClick={toggleTheme}
+                                    >
+                                        <i className={`bx ${isDarkMode ? 'bx-sun' : 'bx-moon'}`}></i>
+                                        <span>{isDarkMode ? 'Light Mode' : 'Dark Mode'}</span>
+                                    </button>
+                                </motion.li>
                             </ul>
                         </motion.div>
                     )}

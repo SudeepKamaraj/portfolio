@@ -157,6 +157,11 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+    .certifications-intro {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+
     .certifications-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -167,17 +172,21 @@
     }
 
     .cert-icon-wrapper {
-        width: 100px;
-        height: 100px;
-    }
-
-    .cert-icon {
         width: 80px;
         height: 80px;
     }
 
+    .cert-icon {
+        width: 60px;
+        height: 60px;
+    }
+
     .cert-name {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
+    }
+
+    .cert-description {
+        font-size: 0.9rem;
     }
 }
 

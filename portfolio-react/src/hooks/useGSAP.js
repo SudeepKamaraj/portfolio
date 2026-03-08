@@ -7,6 +7,7 @@ import gsap from 'gsap';
  * @param {Function} callback - Animation function to execute
  * @param {Array} dependencies - Dependencies array for re-running animations
  */
+
 export const useGSAP = (callback, dependencies = []) => {
     const contextRef = useRef();
 
